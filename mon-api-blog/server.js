@@ -23,11 +23,14 @@ const PORT = process.env.PORT || 5000;
 // 1. CORS dynamique : liste blanche
 // ==========================================
 
-const allowedOrigins = (
-    process.env.CORS_ORIGINS || 'http://localhost:5173'
-)
-    .split(',')
-    .map((o) => o.trim());
+const allowedOrigins = [
+    'http://localhost:5173',
+    'https://projet-mern-deploiment.vercel.app',
+    ...(process.env.CORS_ORIGINS || '')
+        .split(',')
+        .map((o) => o.trim())
+        .filter(Boolean)
+];
 
 app.use(cors({
     origin: (origin, cb) => {
