@@ -18,6 +18,7 @@ const aiRoutes = require('./routes/aiRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+app.set('trust proxy', 1);
 
 // ==========================================
 // 1. CORS dynamique : liste blanche

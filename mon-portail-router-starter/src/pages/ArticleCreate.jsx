@@ -5,6 +5,7 @@ import api from '../services/api';
 
 export default function ArticleCreate() {
     const [titre, setTitre] = useState('');
+    const [ton, setTon] = useState('Académique');
     const [categorie, setCategorie] = useState('Architecture');
     const [contenu, setContenu] = useState('');
     const [error, setError] = useState('');
@@ -27,7 +28,8 @@ export default function ArticleCreate() {
 
             // L'intercepteur Axios ajoute automatiquement le token JWT
             const res = await api.post('/ai/draft', {
-                titre: titre.trim()
+                titre: titre.trim(),
+                ton
             });
 
             // Remplir automatiquement le champ contenu
@@ -100,6 +102,20 @@ export default function ArticleCreate() {
                         onChange={(e) => setTitre(e.target.value)}
                         placeholder="Titre de l'article"
                     />
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="ton">Ton du brouillon :</label>
+
+                    <select
+                        id="ton"
+                        value={ton}
+                        onChange={(e) => setTon(e.target.value)}
+                    >
+                        <option value="Académique">Académique</option>
+                        <option value="Vulgarisation">Vulgarisation</option>
+                        <option value="Synthétique">Synthétique</option>
+                    </select>
                 </div>
 
                 {/* Bouton de génération Gemini */}
